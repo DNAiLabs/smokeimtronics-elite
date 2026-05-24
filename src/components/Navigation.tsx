@@ -17,6 +17,8 @@ const Navigation = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
+  const openCart = useCartStore((s) => s.openCart);
+  const cartCount = useCartStore((s) => s.items.reduce((n, i) => n + i.quantity, 0));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
