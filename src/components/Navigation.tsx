@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Home, Cpu, Gem, FlaskConical, ShoppingBag, Menu, X, Search, User } from "lucide-react";
+import { useCartStore } from "@/stores/cartStore";
 
-const navItems = [
+type NavItem = { to?: string; label: string; icon: typeof Home; action?: "cart" };
+
+const navItems: NavItem[] = [
   { to: "/", label: "Home", icon: Home },
   { to: "/#vault", label: "Vault", icon: Cpu },
   { to: "/#gallery", label: "Gallery", icon: Gem },
   { to: "/lab", label: "The Lab", icon: FlaskConical },
-  { to: "/#cart", label: "Cart", icon: ShoppingBag },
+  { action: "cart", label: "Cart", icon: ShoppingBag },
 ];
 
 const Navigation = () => {
