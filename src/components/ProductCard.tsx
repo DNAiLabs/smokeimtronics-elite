@@ -1,22 +1,32 @@
 import { Plus, Cpu, Gem } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Product } from "@/data/products";
+import { useCartStore } from "@/stores/cartStore";
+import { toast } from "sonner";
 
-export type Product = {
-  id: string;
-  name: string;
-  category: "tech" | "art";
-  price: number;
-  image: string;
-  specs?: string[];
-  artist?: string;
-  badge?: string;
-};
+export type { Product };
 
 const ProductCard = ({ product }: { product: Product }) => {
   const isTech = product.category === "tech";
+  const addItem = useCartStore((s) => s.addItem);
+
+  const handleAdd = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addItem({
+      id: product.id,
+      name: product.name,
+      price: product.price,
+      image: product.image,
+    });
+    toast.success(`${product.name} added to cart`);
+  };
 
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl glass transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-deep)]">
-      {/* Image */}
+    <Link
+      to={`/product/${product.id}`}
+      className="group relative flex flex-col overflow-hidden rounded-2xl glass transition-all duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-deep)]"
+    >
       <div className="relative aspect-square overflow-hidden bg-secondary">
         <img
           src={product.image}
@@ -35,6 +45,7 @@ const ProductCard = ({ product }: { product: Product }) => {
         )}
 
         <button
+          onClick={handleAdd}
           aria-label={`Add ${product.name} to cart`}
           className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full glass-strong text-foreground translate-y-2 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 hover:bg-ember hover:text-primary-foreground"
         >
@@ -42,7 +53,6 @@ const ProductCard = ({ product }: { product: Product }) => {
         </button>
       </div>
 
-      {/* Body */}
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-1.5 mb-2">
           {isTech ? (
@@ -57,7 +67,6 @@ const ProductCard = ({ product }: { product: Product }) => {
 
         <h3 className="font-display text-lg font-medium leading-snug mb-3">{product.name}</h3>
 
-        {/* Specs / tags */}
         {product.specs && product.specs.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {product.specs.map((s) => (
@@ -80,7 +89,7 @@ const ProductCard = ({ product }: { product: Product }) => {
           </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 };
 
