@@ -1,4 +1,5 @@
 import { ArrowRight, Cpu, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImg from "@/assets/hero-erig.jpg";
 
 const Hero = () => {
