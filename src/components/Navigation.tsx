@@ -107,12 +107,31 @@ const Navigation = () => {
       {/* Mobile bottom nav */}
       <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 md:hidden w-[92%] max-w-md">
         <div className="glass-strong rounded-full px-2 py-2 flex items-center justify-around">
-          {navItems.map(({ to, label, icon: Icon }) => {
-            const active = pathname === to.split("#")[0] && (!to.includes("#") || hash === "#" + to.split("#")[1]);
+          {navItems.map((item) => {
+            const { label, icon: Icon, to, action } = item;
+            if (action === "cart") {
+              return (
+                <button
+                  key="cart"
+                  onClick={openCart}
+                  aria-label={label}
+                  className="relative grid place-items-center h-11 w-11 rounded-full text-muted-foreground transition-all"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                  {cartCount > 0 && (
+                    <span className="absolute top-0 right-0 min-w-[16px] h-[16px] px-1 grid place-items-center rounded-full bg-ember text-[9px] font-semibold text-primary-foreground tabular-nums">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              );
+            }
+            const path = to!;
+            const active = pathname === path.split("#")[0] && (!path.includes("#") || hash === "#" + path.split("#")[1]);
             return (
               <Link
-                key={to}
-                to={to}
+                key={path}
+                to={path}
                 aria-label={label}
                 className={`relative grid place-items-center h-11 w-11 rounded-full transition-all ${
                   active ? "bg-ember text-primary-foreground" : "text-muted-foreground"
