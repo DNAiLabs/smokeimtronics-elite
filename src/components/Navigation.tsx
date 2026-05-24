@@ -61,9 +61,13 @@ const Navigation = () => {
               <button className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                 <User className="h-4 w-4" />
               </button>
-              <button className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground relative">
+              <button onClick={openCart} aria-label="Open cart" className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground relative">
                 <ShoppingBag className="h-4 w-4" />
-                <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-primary" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-ember text-[10px] font-semibold text-primary-foreground tabular-nums">
+                    {cartCount}
+                  </span>
+                )}
               </button>
               <button
                 onClick={() => setMenuOpen(true)}
