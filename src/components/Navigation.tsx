@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Home, Cpu, Gem, FlaskConical, ShoppingBag, Menu, X, Search, User } from "lucide-react";
+import { useCartStore } from "@/stores/cartStore";
 
-const navItems = [
+type NavItem = { to?: string; label: string; icon: typeof Home; action?: "cart" };
+
+const navItems: NavItem[] = [
   { to: "/", label: "Home", icon: Home },
   { to: "/#vault", label: "Vault", icon: Cpu },
   { to: "/#gallery", label: "Gallery", icon: Gem },
   { to: "/lab", label: "The Lab", icon: FlaskConical },
-  { to: "/#cart", label: "Cart", icon: ShoppingBag },
+  { action: "cart", label: "Cart", icon: ShoppingBag },
 ];
 
 const Navigation = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname, hash } = useLocation();
+  const openCart = useCartStore((s) => s.openCart);
+  const cartCount = useCartStore((s) => s.items.reduce((n, i) => n + i.quantity, 0));
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -56,9 +61,13 @@ const Navigation = () => {
               <button className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
                 <User className="h-4 w-4" />
               </button>
-              <button className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground relative">
+              <button onClick={openCart} aria-label="Open cart" className="grid h-10 w-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground relative">
                 <ShoppingBag className="h-4 w-4" />
-                <span className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-primary" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-ember text-[10px] font-semibold text-primary-foreground tabular-nums">
+                    {cartCount}
+                  </span>
+                )}
               </button>
               <button
                 onClick={() => setMenuOpen(true)}
@@ -98,12 +107,31 @@ const Navigation = () => {
       {/* Mobile bottom nav */}
       <nav className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 md:hidden w-[92%] max-w-md">
         <div className="glass-strong rounded-full px-2 py-2 flex items-center justify-around">
-          {navItems.map(({ to, label, icon: Icon }) => {
-            const active = pathname === to.split("#")[0] && (!to.includes("#") || hash === "#" + to.split("#")[1]);
+          {navItems.map((item) => {
+            const { label, icon: Icon, to, action } = item;
+            if (action === "cart") {
+              return (
+                <button
+                  key="cart"
+                  onClick={openCart}
+                  aria-label={label}
+                  className="relative grid place-items-center h-11 w-11 rounded-full text-muted-foreground transition-all"
+                >
+                  <Icon className="h-[18px] w-[18px]" />
+                  {cartCount > 0 && (
+                    <span className="absolute top-0 right-0 min-w-[16px] h-[16px] px-1 grid place-items-center rounded-full bg-ember text-[9px] font-semibold text-primary-foreground tabular-nums">
+                      {cartCount}
+                    </span>
+                  )}
+                </button>
+              );
+            }
+            const path = to!;
+            const active = pathname === path.split("#")[0] && (!path.includes("#") || hash === "#" + path.split("#")[1]);
             return (
               <Link
-                key={to}
-                to={to}
+                key={path}
+                to={path}
                 aria-label={label}
                 className={`relative grid place-items-center h-11 w-11 rounded-full transition-all ${
                   active ? "bg-ember text-primary-foreground" : "text-muted-foreground"

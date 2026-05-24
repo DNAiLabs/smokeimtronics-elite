@@ -1,4 +1,5 @@
 import { ArrowRight, Cpu, Zap } from "lucide-react";
+import { Link } from "react-router-dom";
 import heroImg from "@/assets/hero-erig.jpg";
 
 const Hero = () => {
@@ -41,13 +42,13 @@ const Hero = () => {
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <button className="group inline-flex items-center gap-3 rounded-full bg-ember px-7 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.03] hover:shadow-[var(--shadow-ember)]">
+            <Link to="/product/ember-one" className="group inline-flex items-center gap-3 rounded-full bg-ember px-7 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:scale-[1.03] hover:shadow-[var(--shadow-ember)]">
               Reserve · $429
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button className="inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-7 py-3.5 text-sm font-medium text-foreground backdrop-blur transition-colors hover:border-primary/50">
-              Watch the film
-            </button>
+            </Link>
+            <a href="#products" className="inline-flex items-center gap-2 rounded-full border border-border bg-background/40 px-7 py-3.5 text-sm font-medium text-foreground backdrop-blur transition-colors hover:border-primary/50">
+              Shop the collection
+            </a>
           </div>
 
           {/* Spec strip */}

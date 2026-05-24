@@ -1,63 +1,6 @@
 import { useState } from "react";
-import ProductCard, { Product } from "./ProductCard";
-import erig1 from "@/assets/product-erig-1.jpg";
-import erig2 from "@/assets/product-erig-2.jpg";
-import glass1 from "@/assets/product-glass-1.jpg";
-import glass2 from "@/assets/product-glass-2.jpg";
-
-const products: Product[] = [
-  {
-    id: "ember-one",
-    name: "Ember One Flagship E-Rig",
-    category: "tech",
-    price: 429,
-    image: erig1,
-    specs: ["Ceramic Core", "BLE 5.3", "OTA Updates", "8h Battery"],
-    badge: "New",
-  },
-  {
-    id: "iridis",
-    name: "Iridis Heady Beaker",
-    category: "art",
-    price: 1280,
-    image: glass1,
-    artist: "by N. Halcyon",
-  },
-  {
-    id: "node-mini",
-    name: "Node Mini Portable",
-    category: "tech",
-    price: 219,
-    image: erig2,
-    specs: ["Pocket-Size", "USB-C", "3 Heat Profiles"],
-  },
-  {
-    id: "verdant",
-    name: "Verdant Bubbler",
-    category: "art",
-    price: 540,
-    image: glass2,
-    artist: "by K. Mori",
-    badge: "Limited",
-  },
-  {
-    id: "ember-one-noir",
-    name: "Ember One — Noir Edition",
-    category: "tech",
-    price: 489,
-    image: erig1,
-    specs: ["Ceramic", "Haptics", "Onyx Finish"],
-    badge: "Limited",
-  },
-  {
-    id: "iridis-mini",
-    name: "Iridis Studio Mini",
-    category: "art",
-    price: 760,
-    image: glass1,
-    artist: "by N. Halcyon",
-  },
-];
+import ProductCard from "./ProductCard";
+import { products } from "@/data/products";
 
 const filters = [
   { id: "all", label: "All" },

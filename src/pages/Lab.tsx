@@ -2,6 +2,7 @@ import { FlaskConical, Sparkles, Wrench, Mail } from "lucide-react";
 import AgeGate from "@/components/AgeGate";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import CartDrawer from "@/components/CartDrawer";
 import labBg from "@/assets/lab-bg.jpg";
 
 const phases = [
@@ -16,6 +17,8 @@ const Lab = () => {
     <div className="min-h-screen bg-background text-foreground">
       <AgeGate />
       <Navigation />
+      <CartDrawer />
+
 
       <main>
         {/* Hero */}
